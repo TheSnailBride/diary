@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+    <title>감정 일기</title>
+</head>
+
+<body>
+
+<div class="container" id="container">
+    <div class="form-container sign-up">
+        <form action="/member/save" method="post"> <!-- 어디로 보내는지  -->
+            <h1>회원가입</h1>
+            <input type="text" name="name" placeholder="이름">
+            <input type="text" name="studentId" placeholder="학번">
+            <input type="password" name="password" placeholder="비밀번호">
+            <button type="submit" value="가입">가입</button>
+        </form>
+    </div>
+    <div class="form-container sign-in">
+        <form action="/member/login" method="post">
+            <h1 class="logintitle"></h1>
+            <input type="text" name="studentId" placeholder="학번">
+            <input type="password" name="password" placeholder="비밀번호">
+            <a href="#">비밀번호를 까먹었나요?</a>
+            <button class="loginbt" type="submit" value="로그인">로그인</button>
+        </form>
+    </div>
+    <div class="toggle-container">
+        <div class="toggle">
+            <div class="toggle-panel toggle-left">
+                <h1>안녕하세요</h1>
+                <p>로그인을 하려면 이곳을 눌러주세요</p>
+                <button class="gologin" id="login">로그인하러 가기</button>
+            </div>
+            <div class="toggle-panel toggle-right">
+                <button class="gomember" id="register"></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="login.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>감정 일기</title>
+    <link rel="stylesheet" th:href="@{/home.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/de4e01bb7a.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="snap">
+    <div class="first">
+        <div class="menu">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="@{/}" th:href="@{/}"><i class="fa-solid fa-heart"></i> 하트펠트</a>
+                </div>
+                <div class="right_menu">
+                    <div class="friend">
+                        <a href="#"><i class="fa-solid fa-user-group"></i></a>
+                    </div>
+
+                    <div class="login">
+                        <span th:if="${session.name}" th:text="${session.name}">사용자 이름</span>
+                        <a th:if="${session.name}" th:href="@{/member/logout}" style="margin-left:8px;">로그아웃</a>
+                        <a th:unless="${session.name}" th:href="@{/member}">로그인</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <div class="backgr">
+            <div class="intro_text">
+                <h1> 감정을 분석해주는 <span>"일기"</span> </h1>
+            </div>
+        </div>
+    </div>
+    <!-- 본문 -->
+    <div class="diary first">
+        <div class="bonleft">
+            <table id="calendar"><!-- 캘린더 -->
+                <tr>
+                    <td class="but"><label onclick="prevCalendar()"><</label></td>
+                    <td align="center" id="tbCalendarYM" colspan="5">yyyy년 m월</td>
+                    <td class="but"><label onclick="nextCalendar()">></label></td>
+                </tr>
+                <tr>
+                    <td align="center" class="sun">일</td>
+                    <td align="center">월</td>
+                    <td align="center">화</td>
+                    <td align="center">수</td>
+                    <td align="center">목</td>
+                    <td align="center">금</td>
+                    <td align="center" class="sat">토</td>
+                </tr>
+            </table>
+            <form id="dateForm" th:action="@{/diary/date}" method="get">
+
+                <input type="hidden" id="date" name="date">
+            </form>
+
+            <div class="checklist">
+                <header>
+                    <h2>오늘의 할 일</h2>
+
+                </header>
+
+                <form id="diaryForm" th:action="@{/diary/save}" method="post" enctype="multipart/form-data">
+
+                <div class="list" id="list">
+                    <div>
+                        <input type="text" name="task1" class="item" th:placeholder="${diary != null ? diary.task1 : '할일'}">
+                        <input type="text" name="task2" class="item" th:placeholder="${diary != null ? diary.task2 : '할일'}">
+                        <input type="text" name="task3" class="item" th:placeholder="${diary != null ? diary.task3 : '할일'}">
+                        <input type="text" name="task4" class="item" th:placeholder="${diary != null ? diary.task4 : '할일'}">
+                        <input type="text" name="task5" class="item" placeholder="할일">
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+        <div class="spring">
+            <h2>브라우저 크기를 늘리시오.</h2>
+        </div>
+                <input type="hidden" id="formDate" name="diarydate">
+
+            <div class="bonright">
+                <div class="upright">
+                    <div class="contents">
+                        <div class="upload-box">
+                            <div id="drop-file" class="drag-file">
+                                <img src="https://img.icons8.com/pastel-glyph/2x/image-file.png" alt="파일 아이콘" class="image" >
+                                <img th:src="@{${diary.filePath}}" alt="미리보기 이미지" class="preview" th:if="${diary != null and diary.filePath != null}">
+                                <img class="uploaded-image" style="display:none;">
+                                <div class="pin" th:if="${diary != null and diary.filePath != null}"></div>
+                                <label class="file-label" for="chooseFile" th:if="${diary == null or diary.filePath == null}">사진 추가</label>
+                                <input class="file" id="chooseFile" type="file" name="file" accept="image/png, image/jpeg, image/gif">
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="write">
+                        <div class="header1">
+                            <h2>일기 작성하기</h2>
+                            <button onclick="submit"></button>
+                        </div>
+                        <div class="writebg">
+                            <textarea id="diaryText" name="diary" cols="80" rows="30" wrap="virtual" placeholder="일기 작성" spellcheck="false" th:text="${diary != null ? diary.diary : ''}"></textarea>
+
+                        </div>
+                    </div>
+                    </form>
+            </div>
+            <div class="bottomright">
+                <div class="ai">
+                    <h2>AI 답변</h2>
+                    <p th:if="${diary != null}" th:text="${diary.emotionResponse}" style="position: relative; z-index: 1; padding:30px;margin-top: 40px; font-size:30px;"></p>
+                </div>
+                <div class="right_section">
+
+                    <div class="play">
+                        <h2 style="margin-left: 10px">행동</h2>
+
+                        <p th:if="${diary!= null}" th:text="${diary.actionRecommendation}" style=" padding:10px; font-size:20px;"></p>
+
+                    </div>
+                    <div class="stamp">
+
+                        <h2 style="margin: 10px; padding-top:10px">음악</h2>
+
+                        <p th:if="${diary != null}" th:text="${diary.songRecommendation}" style="padding: 20px; font-size:20px;"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <script src="/checklist.js"></script>
+    <script src="/calendar.js"></script>
+    <script src="/image.js"></script>
+</body>
+</html>

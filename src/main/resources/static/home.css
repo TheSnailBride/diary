@@ -1,0 +1,605 @@
+*{
+    margin: 0px;
+    font-family: "Gaegu", sans-serif;
+    list-style: none;
+    text-decoration: none;
+    padding: 0px;
+}
+
+body{
+    overflow-x: hidden;
+    height: 100vh;
+}
+
+.snap{
+    height: 100vh;
+    overflow-y:scroll;
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: 61px;
+    scrollbar-width: none;
+
+}
+
+.first{
+    height: calc(100vh - 61px);
+    scroll-snap-align: start;
+}
+
+
+/* 상단 메뉴바 */
+.navbar{
+    position: fixed;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0px;
+    width: calc(100% - 160px);
+    text-align: center;
+    background-color: white;
+    z-index: 1000;
+    height: 61px;
+    width: 100vw;
+}
+
+.right_menu{
+    display: flex;
+    justify-content: space-between;
+    margin-right: 80px;
+}
+
+.navbar a{
+    color : black;
+    font-size: 24px;
+}
+
+.logo{
+    margin-left: 80px;
+}
+
+/* 수정 */
+.friend{
+    margin-right: 30px;
+}
+
+.logo a{
+    font-weight: bold;
+}
+
+/* 수정 */
+.friend i, .login a{
+    width: 30px;
+    transition: all 0.3s;
+}
+
+.friend{
+    width:35px;
+}
+
+/* 수정 */
+.friend:hover i{
+    font-size: 26px;
+}
+
+.login:hover .logout{
+    display: block;
+}
+
+.logout{
+    display: none;
+    position: absolute;
+    top: 17px;
+    right: 68px;
+    background-color: #ffffff;
+    font-size: 23px;
+    min-width: 80px;
+    border-radius: 8px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* 첫 배경화면 */
+.backgr{
+    margin-top: 61px;
+    background-image: url("./picture/bg.jpg");
+    width: 100vw;
+    height: 100vh;
+    background-size: cover;
+}
+
+.intro_text{
+    width: 100%;
+    padding-top: 40vh;
+    text-align: center;
+}
+
+.intro_text > h1{
+    color: white;
+    font-size: 60px;
+    font-weight: 400;
+    line-height: 120%;
+    letter-spacing: -2pt;
+}
+
+.intro_text > h1 span{
+    color: white;
+    font-size: 75px;
+    font-weight: 600;
+    top: 0px;
+    letter-spacing:-2.4pt;
+    margin: 10px 0 0;
+    position: relative;
+    display: inline-block;
+    animation: bounce .4s ease infinite alternate;
+    text-shadow: 0 1px 0 #CCC,
+    0 2px 0 #CCC,
+    0 3px 0 #CCC,
+    0 4px 0 #CCC,
+    0 5px 0 #CCC,
+    0 6px 0 transparent,
+    0 7px 0 transparent,
+    0 8px 0 transparent,
+    0 9px 0 transparent,
+    0 10px 10px rgba(0, 0, 0, .4);
+}
+
+@keyframes bounce {
+    100% {
+        top: -20px;
+        text-shadow: 0 1px 0 #CCC,
+        0 2px 0 #CCC,
+        0 3px 0 #CCC,
+        0 4px 0 #CCC,
+        0 5px 0 #CCC,
+        0 6px 0 #CCC,
+        0 7px 0 #CCC,
+        0 8px 0 #CCC,
+        0 9px 0 #CCC,
+        0 30px 15px rgba(0, 0, 0, .2);
+    }
+}
+
+
+/* 메인 */
+.diary{
+    background-color: #F3F1F4;
+    width: 100vw;
+}
+
+.bonleft{
+    float: left;
+    min-width: 365px;
+    margin: 2vh 0 2vh 2vw;
+}
+
+.bonright{
+    float: left;
+    margin-top: 1vh;
+    width: 60vw;
+}
+/* 달력 */
+button {
+    border: none;
+    outline: none;
+    background-color: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+
+#calendar {
+    width: 27vw;
+    min-width: 365px;
+    height: 30vh;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 2vh;
+}
+
+td{
+    width: 3.5vw;
+    height: 3.5vh;
+    text-align: center;
+    font-size: 18px;
+    border:2px;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.but:hover{
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.sun{
+    color : #F79DC2;
+}
+
+.sat{
+    color : skyblue;
+}
+
+/* 수정 */
+/* 할일 추가 */
+.checklist{
+    background-image: url('./picture/todo.png');
+    background-size: 25vw 51vh;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 25vw;
+    min-width: 365px;
+    height: 51vh;
+    padding: 20px 20px 5px 20px;
+    margin-top: 2vh;
+}
+
+.checklist header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1vh;
+    margin: 5px 2vw 1vh;
+    border-bottom: 1px solid black;
+}
+
+.checklist header h2{
+    font-size: 24px;
+}
+/* 수정 */
+.checklist header button{
+    background-image: url('./picture/plus.png');
+    background-size: 30px 24px;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 50%;
+    width: 30px;
+    height: 24px;
+    transition: all 0.2s;
+}
+/* 수정 */
+.checklist header button:hover{
+    background-size: 33px 26px;
+    width: 33px;
+    height: 26px;
+}
+/* 수정 */
+.item {
+    display: flex;
+    width: 20vw;
+    height: 2.6vh;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: white;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5vh;
+    margin-left: 1.8vw;
+    flex-wrap: nowrap;
+}
+
+.item input[type="checkbox"]{
+    margin-right: 10px;
+}
+
+.item input[type="text"]{
+    appearance:none;
+    background: none;
+    border: none;
+    outline: none;
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size:20px;
+    margin-right: 10px;
+}
+
+.item input[type="text"]:not(:disabled){
+    border-bottom: 2px solid black;
+}
+
+.item.complete{
+    opacity: 0.7;
+}
+
+.item.complete input[type="text"]{
+    text-decoration: line-through;
+}
+
+.item:hover, .item:focus-within{
+    outline: 2px solid black;
+}
+/* 수정 */
+.actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+
+.actions button{
+    flex-shrink: 0;
+    min-width: 25px;
+    color:black;
+    margin-right: 10px;
+    line-height: 2.7vw;
+    opacity: 0.7;
+    font-weight: bold;
+    transform: 0.5s;
+}
+
+.actions button.remove-btn{
+    color: black;
+}
+
+.actions button:hover{
+    opacity: 1;
+    color:rgb(249, 82, 82);
+}
+
+/* 스프링 */
+.spring{
+    width: 100px;
+    background-image: url('./picture/spring_line.jpg');
+    background-size: contain;
+    height: calc(100vh - 61px);
+    float: left;
+    background-repeat : repeat-y;
+    margin-right: 1vw;
+    margin-left: 1vw;
+}
+
+@keyframes blink-effect {
+    50% {
+        opacity: 0;
+    }
+}
+
+.spring h2{
+    display: none;
+    position: absolute;
+    top: 50vh;
+    right: 17vw;
+    width: 300px;
+    animation: blink-effect 1s step-end infinite;
+}
+
+@media (max-width: 1402px){
+    .spring h2{
+        display: block;
+    }
+}
+
+/* 사진 첨부 */
+.file-label {
+    position: absolute;
+    color: black;
+    width: 4.2vw;
+    min-width: 63px;
+    text-align: center;
+    padding-top: 11vh;
+    top: calc(20vh - 60px);
+    cursor: pointer;
+}
+.file {
+    display: none;
+}
+
+.upload-box {
+    width: 18vw;
+    box-sizing: border-box;
+    margin-right: 10px;
+    height: 41vh;
+    align-items: center;
+}
+.upload-box .drag-file {
+    position: relative;
+    width: 18vw;
+    height: 41vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px dashed #dbdbdb;
+}
+
+.upload-box .drag-file.highlight {
+    border: 3px dashed red;
+}
+.upload-box .drag-file .image {
+    width: 2.5vw;
+    position: absolute;
+}
+
+/* 수정 */
+.pin{
+    display: none;
+    background-image: url('./picture/pin.png');
+    background-size: 4.5vw 6vh;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+    mix-blend-mode: multiply;
+    width: 18vw;
+    height: 60px;
+    z-index: 1000;
+    top:-20vh
+}
+
+/* 수정 */
+
+/*.upload-box .drag-file .preview {*/
+/*    display: none;*/
+/*    position: absolute;*/
+/*    object-fit: cover;*/
+/*    left: 0;*/
+/*    top: 0;*/
+/*    width: 18vw;*/
+/*    height: 41vh;*/
+/*}*/
+/*.preview{*/
+/*    position: absolute;*/
+/*    object-fit: cover;*/
+/*    left: 0;*/
+/*    top: 0;*/
+/*    width: 18vw;*/
+/*    height: 41vh;*/
+/*    z-index: 150;*/
+/*}*/
+
+.preview {
+    position: absolute;
+    object-fit: cover;
+    left: 0;
+    top: 0;
+    width: 18vw;
+    height: 41vh;
+    z-index: 1;
+    display: block; /* 변경: display 속성을 block으로 설정 */
+}
+
+.uploaded-image {
+    position: absolute;
+    object-fit: cover;
+    left: 0;
+    top: 0;
+    width: 18vw;
+    height: 41vh;
+    z-index: 2;
+    display: none; /* 업로드된 이미지가 기본적으로 보이지 않도록 설정 */
+}
+
+.drag-file .image {
+    z-index: 0;
+}
+.upright{
+    display: flex;
+    flex-wrap: nowrap;
+    width: 59vw;
+    height: 42vh;
+    margin-bottom: 4vh;
+    margin-top: 2vh;
+}
+
+.contents{
+    flex:1;
+}
+
+.write{
+    flex:3;
+}
+/* 수정 */
+.writebg{
+    background-image: url('./picture/diary.png');
+    background-size: 39.5vw 37vh;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin: 0vh 0 0 0.8vw;
+    width: 39.5vw;
+    height: 37vh;
+}
+/* 수정 */
+.write textarea{
+    font-size: 20px;
+    background: none;
+    margin: 20px;
+    width: 33vw;
+    height: 32vh;
+    border: none;
+    resize: none;
+}
+
+#mytext{
+    -ms-overflow-style: none;
+}
+
+#mytext::-webkit-scrollbar{
+    display:none;
+}
+/* 수정 */
+.write .header1{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0px 1vw;
+}
+
+.write h2{
+    margin-left: 0.1vw;
+}
+
+/* 수정 */
+.write button{
+    background-image: url('./picture/save.png');
+    background-size: 40px 22px;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 40px;
+    height: 22px;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+/* 수정 */
+.write button:hover{
+    background-size: 45px 27px;
+    width: 45px;
+    height: 27px;
+}
+
+.bottomright{
+    width: 59vw;
+    height: 42vh;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
+
+/* 수정 */
+.ai{
+    background-image: url('./picture/ai.png');
+    background-size: 45vw 40vh;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 45vw;
+    height: 40vh;
+    margin: 10px 0 0 0px;
+    border: none;
+}
+
+.ai h2{
+    position: relative;
+    top:-30px;
+    margin-left: 0.8vw;
+}
+
+.right-section {
+    display: flex;
+    flex-direction: column;
+}
+/* 수정 */
+.music{
+    background-image: url('./picture/music.png');
+    background-size: 13vw 9vh;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 13vw;
+    height: 9vh;
+    margin:10px;
+}
+/* 수정 */
+.play{
+    background-image: url('./picture/action.png');
+    background-size: 13vw 9vh;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 13vw;
+    height: 9vh;
+    margin:10px;
+}
+/* 수정 */
+.stamp{
+    background-image: url('./picture/stamp.png');
+    background-size: 13vw 20vh;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 13vw;
+    height: 20vh;
+    margin:10px;
+}
